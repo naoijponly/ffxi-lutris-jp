@@ -1,0 +1,79 @@
+name: FINAL FANTASY XI Online
+game_slug: final-fantasy-xi-online
+version: Full (JP) local setup folder
+slug: final-fantasy-xi-online-full-jp-local
+installer_slug: final-fantasy-xi-online-full-jp-local
+runner: wine
+year: 2003
+steamid: 23360
+gogslug: ''
+humblestoreid: ''
+description: >-
+  Full install of the JP region version of PlayOnline and Final Fantasy XI
+  with all expansions, from a FFXIFullSetup_JP folder that you created with
+  the official downloader (FFXIDownloaderJP.exe). Also configures
+  dgVoodoo+DXVK for better performance.
+notes: >-
+  Before installing, get FFXIDownloaderJP.exe from the official FINAL FANTASY XI
+  site (after accepting the license) and run it to create the FFXIFullSetup_JP
+  folder. During installation you will be asked to select that folder.
+  The graphics settings for the game are configured with a separate utility
+  found at "C:\Program Files (x86)\PlayOnline\SquareEnix\FINAL FANTASY XI\Tools\FINAL FANTASY XI Config.exe"
+
+script:
+  files:
+  - dgvoodoo: https://github.com/dege-diosg/dgVoodoo2/releases/download/v2.87.5/dgVoodoo2_87_5.zip
+
+  game:
+    exe: drive_c/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI/polboot.exe
+    prefix: $GAMEDIR
+
+  installer:
+  - insert-disc:
+      requires: FFXISetup.exe
+      message: >-
+        公式ダウンローダーで作成した FFXIFullSetup_JP フォルダを選択してください。
+        (Select the FFXIFullSetup_JP folder created by the official downloader.)
+  - task:
+      args: -q -i "$DISC/PlayOnline/PlayOnlineViewer.msi"
+      description: Installing PlayOnline
+      executable: msiexec
+      name: wineexec
+  - task:
+      args: -q -i "$DISC/FINAL_FANTASY_XI/FINAL_FANTASY_XI.msi"
+      description: Installing Final Fantasy XI
+      executable: msiexec
+      name: wineexec
+  - task:
+      app: d3dcompiler_43 d3dcompiler_47
+      description: Installing d3dcompiler
+      name: winetricks
+  - extract:
+      description: Extracting dgVoodoo
+      dst: $CACHE/dgVoodoo
+      file: dgvoodoo
+  - copy:
+      description: Installing dgVoodoo
+      dst: $GAMEDIR/drive_c/Program Files (x86)/PlayOnline/SquareEnix/PlayOnlineViewer/
+      src: $CACHE/dgVoodoo/MS/x86/
+  - copy:
+      description: Installing dgVoodoo
+      dst: $GAMEDIR/drive_c/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI/
+      src: $CACHE/dgVoodoo/MS/x86/
+  - write_config:
+      data:
+        DirectX:
+          VRAM: 1024
+          dgVoodooWatermark: false
+      description: Configuring dgVoodoo
+      file: $GAMEDIR/drive_c/Program Files (x86)/PlayOnline/SquareEnix/PlayOnlineViewer/dgVoodoo.conf
+
+  system:
+    locale: ja_JP.utf8
+
+  wine:
+    overrides:
+      d3d8: n,b
+      d3d9: n,b
+      d3dimm: n,b
+      ddraw: n,b
