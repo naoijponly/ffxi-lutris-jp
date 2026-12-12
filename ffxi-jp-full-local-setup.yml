@@ -22,7 +22,7 @@ notes: >-
 
 script:
   files:
-  - dgvoodoo: https://github.com/dege-diosg/dgVoodoo2/releases/download/v2.87.5/dgVoodoo2_87_5.zip
+  - dgvoodoo: https://web.archive.org/web/20220413133402/https://github.com/dege-diosg/dgVoodoo2/releases/download/v2.78.2/dgVoodoo2_78_2.zip
 
   game:
     exe: drive_c/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI/polboot.exe
